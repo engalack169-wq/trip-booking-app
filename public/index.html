@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ee">
+    <meta name="description" content="Find your next small-group escape with Wayfarer. Browse trips and book a place in minutes.">
+    <title>Wayfarer — Go a little further</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Wayfarer home"><span class="brand-mark" aria-hidden="true">w.</span> wayfarer</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#trips">Explore trips</a>
+        <a href="#about">Our approach</a>
+      </nav>
+      <a class="header-cta" href="#booking">Plan your escape <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> SMALL GROUPS. BIG MEMORIES.</p>
+          <h1 id="hero-title">Go a little<br><em>further.</em></h1>
+          <p class="hero-intro">Thoughtful trips for curious people. Find your kind of somewhere and let us handle the details.</p>
+          <a class="button button-dark" href="#trips">Find your next trip <span aria-hidden="true">↓</span></a>
+          <p class="traveler-note"><span class="avatar-stack" aria-hidden="true"><i>J</i><i>A</i><i>M</i></span> Loved by 2,400+ happy travelers</p>
+        </div>
+        <div class="hero-art" role="img" aria-label="Illustration of a sun setting behind layered mountain peaks">
+          <div class="sun"></div>
+          <div class="hero-stamp"><span>TAKE<br>THE<br>SCENIC<br>ROUTE</span><b aria-hidden="true">✳</b></div>
+          <div class="mountain mountain-back"></div>
+          <div class="mountain mountain-mid"></div>
+          <div class="mountain mountain-front"></div>
+          <div class="art-caption"><span>Somewhere out there</span><span>↗ 46° 51' N / 9° 31' E</span></div>
+        </div>
+        <div class="hero-bottom"><span>01 — 06</span><span>SCROLL TO WANDER</span><span aria-hidden="true">↓</span></div>
+      </section>
+
+      <section class="trip-section section-wrap" id="trips" aria-labelledby="trips-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR NEXT CHAPTER</p>
+            <h2 id="trips-title">Somewhere <em>good.</em></h2>
+          </div>
+          <p class="section-note">A few places we're dreaming about.<br>Which one feels like you?</p>
+        </div>
+        <div class="trip-toolbar">
+          <label class="search-label" for="destination-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search trips by destination</span></label>
+          <input id="destination-search" class="search-input" type="search" placeholder="Find a destination..." autocomplete="off">
+          <span class="trip-count" id="trip-count" aria-live="polite">Loading trips…</span>
+        </div>
+        <div class="trip-grid" id="trip-list" aria-live="polite" aria-busy="true">
+          <p class="loading-message">Finding your somewhere…</p>
+        </div>
+      </section>
+
+      <section class="booking-section" id="booking" aria-labelledby="booking-title">
+        <div class="booking-aside">
+          <p class="eyebrow">THE FIRST STEP</p>
+          <h2 id="booking-title">Make it<br><em>happen.</em></h2>
+          <p>Found your somewhere? Tell us a little about your crew and we'll save you a place.</p>
+          <div class="booking-aside-note"><span aria-hidden="true">✳</span> Good trips start with a hello.</div>
+        </div>
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-heading">
+            <h3>Book your place</h3>
+            <span>01 / 02</span>
+          </div>
+          <p class="form-hint">Fields marked <span aria-hidden="true">*</span> are required.</p>
+          <div class="field">
+            <label for="trip-select">Choose a trip <span aria-hidden="true">*</span></label>
+            <select id="trip-select" name="tripId" required>
+              <option value="">Select a destination</option>
+            </select>
+            <span class="field-error" id="trip-error"></span>
+          </div>
+          <div class="field">
+            <label for="full-name">Your name <span aria-hidden="true">*</span></label>
+            <input id="full-name" name="fullName" type="text" autocomplete="name" maxlength="100" placeholder="e.g. Alex Morgan" required>
+            <span class="field-error" id="name-error"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email address <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="alex@example.com" required>
+            <span class="field-error" id="email-error"></span>
+          </div>
+          <div class="field">
+            <label for="seats">Number of travelers <span aria-hidden="true">*</span></label>
+            <div class="select-wrap">
+              <select id="seats" name="seats" required>
+                <option value="1">1 traveler</option>
+                <option value="2">2 travelers</option>
+                <option value="3">3 travelers</option>
+                <option value="4">4 travelers</option>
+                <option value="5">5 travelers</option>
+                <option value="6">6 travelers</option>
+                <option value="7">7 travelers</option>
+                <option value="8">8 travelers</option>
+              </select>
+            </div>
+          </div>
+          <button class="button button-dark submit-button" type="submit">Request a booking <span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="promise-section section-wrap" id="about">
+        <span class="promise-icon" aria-hidden="true">✳</span>
+        <p>More than a trip. A chance to <em>feel somewhere.</em></p>
+        <span class="promise-caption">THOUGHTFULLY MADE, ALWAYS.</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">w.</span> wayfarer</a>
+      <span>Small groups, lasting stories.</span>
+      <a href="#home">Back to the top ↑</a>
+    </footer>
+  </body>
+</html>
